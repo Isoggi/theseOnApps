@@ -1,2 +1,3 @@
 import { HttpClient } from "./http.class";
-export { HttpClient };
+import { ThemeConfig } from "./theme.class";
+export { HttpClient, ThemeConfig };

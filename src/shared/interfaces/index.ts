@@ -1,4 +1,4 @@
-import type { IAppRouteItem, IMenuRouteItem } from "./approute.interface";
+import type { IAppRouteItem } from "./approute.interface";
 import type { IFunctionItem } from "./function.interface";
 import type { HttpRequestOptions } from "./http.interface";
 

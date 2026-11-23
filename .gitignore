@@ -25,3 +25,6 @@ dist-ssr
 
 # Artifacts
 *.tsbuildinfo
+
+# Specific non-disclosure assets
+src/assets/fonts/*

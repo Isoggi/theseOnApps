@@ -1,26 +1,18 @@
 import type { IAppRouteItem } from "../interfaces";
 import { menuRouteStorage, routeStorage } from "../services";
-// import { getFetch } from "./";
 import { appRoute, menuRoute } from "../../assets/data";
 import type { IMenuRouteItem } from "../interfaces/approute.interface";
-function GetNavbarRoute(useFetch?: string): IAppRouteItem[] {
-  console.log("Get Navbar Route");
+function GetNavbarRoute(): IAppRouteItem[] {
   if (routeStorage.getRoute().length) {
     return routeStorage.getRoute();
   }
-  // if (useFetch) {
-  //   const appRouteFetch: IAppRouteItem[] =
-  //     getFetch() as unknown as IAppRouteItem[];
-  //   return appRouteFetch;
-  // }
   const jsonAppRoute = appRoute as IAppRouteItem[];
   routeStorage.setRoute(jsonAppRoute);
 
   return jsonAppRoute;
 }
 
-function GetMenuRoute(useFetch?: string): IMenuRouteItem[] {
-  console.log("Get Menu Route");
+function GetMenuRoute(): IMenuRouteItem[] {
   if (menuRouteStorage.getRoute().length) {
     return menuRouteStorage.getRoute();
   }

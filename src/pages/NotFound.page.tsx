@@ -1,16 +1,18 @@
 import { Link } from "react-router";
 
-export function NotFound() {
+function NotFound() {
   return (
     <main className="flex flex-1 flex-col items-center justify-center p-8 text-center">
-      <h1 className="text-5xl font-extrabold text-slate-900">404</h1>
-      <p className="mt-2 text-slate-600">Page not found.</p>
+      <h1 className="text-display text-content">404</h1>
+      <p className="text-body-muted mt-2">Page not found.</p>
       <Link
         to="/"
-        className="mt-4 text-sm font-medium text-sky-600 hover:underline"
+        className="link-primary mt-4 text-sm font-medium"
       >
         Return Home
       </Link>
     </main>
   );
 }
+
+export { NotFound };

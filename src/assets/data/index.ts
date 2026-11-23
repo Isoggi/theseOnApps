@@ -1,3 +1,4 @@
 import appRoute from "./approute.json";
 import menuRoute from "./menuroute.json";
-export { appRoute, menuRoute };
+import themeConfig from "./theme.json";
+export { appRoute, menuRoute, themeConfig };

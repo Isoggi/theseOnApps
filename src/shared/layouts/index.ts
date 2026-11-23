@@ -1,2 +1,3 @@
 import { RootLayout } from "./Root.layout";
-export { RootLayout };
+import { DashboardLayout } from "./Dashboard.layout";
+export { RootLayout, DashboardLayout };

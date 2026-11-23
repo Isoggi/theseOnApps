@@ -5,8 +5,8 @@ import { SideBarLink } from "./ui";
 const SideBarComponent = ({ className }: ClassProps) => {
   const menuItems = GetMenuRoute();
   return (
-    <aside className="w-full shrink-0 border-b border-slate-200 bg-white p-4 md:min-h-[calc(100vh-9rem)] md:w-60 md:border-r md:border-b-0 md:p-6">
-      <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+    <aside className="w-full shrink-0 border-b border-border bg-[var(--surface-raised)] p-4 md:min-h-[calc(100vh-9rem)] md:w-60 md:border-r md:border-b-0 md:p-6">
+      <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-content-muted">
         Menu
       </p>
       <nav aria-label="Main menu" className="flex gap-2 md:flex-col">

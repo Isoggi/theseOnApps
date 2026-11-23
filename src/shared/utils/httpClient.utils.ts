@@ -7,10 +7,10 @@ const apiInit = (endpoint?: string, token?: string) => {
 };
 
 async function getData(url?: string): Promise<unknown> {
-  return apiInit(url).get<unknown>;
+  return apiInit(url).get<unknown>(url ?? "");
 }
 
-async function postData(url?: string): Promise<unknown> {
+async function postData(_url?: string): Promise<unknown> {
   return;
 }
 

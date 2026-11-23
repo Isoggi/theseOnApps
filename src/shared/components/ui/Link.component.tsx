@@ -2,11 +2,23 @@ import type React from "react";
 import type { LinkProps, SideBarLinkProps } from "../../types/ui";
 import { NavLink } from "react-router";
 
-const Link: React.FC<LinkProps> = ({ href, displayText, className }) => {
+const Link: React.FC<LinkProps> = ({
+  href,
+  displayText,
+  className,
+  variant = "plain",
+}) => {
+  const variantClass =
+    variant === "primary"
+      ? "link-primary"
+      : variant === "secondary"
+        ? "link-secondary"
+        : "text-xl font-bold tracking-tight text-content";
+
   return (
     <a
       href={href}
-      className={`text-xl font-bold tracking-tight text-slate-900 ${className ?? ""}`}
+      className={`${variantClass} ${className ?? ""}`}
     >
       {displayText && displayText}
     </a>
@@ -24,8 +36,8 @@ const SideBarLink: React.FC<SideBarLinkProps> = ({
       to={href}
       className={`block rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${className ? className + " " : ""}${
         isActive
-          ? "bg-sky-50 text-sky-700 border-l-4 border-sky-600"
-          : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+          ? "border-l-4 border-primary-600 bg-primary-50 text-primary-700"
+          : "text-content-muted hover:bg-surface-muted hover:text-content"
       }`}
     >
       {displayText}

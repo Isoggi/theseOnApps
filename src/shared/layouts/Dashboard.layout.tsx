@@ -3,11 +3,11 @@ import { SideBarComponent } from "../components";
 
 export function DashboardLayout() {
   return (
-    <>
+    <div className="flex flex-1">
       <SideBarComponent />
-      <div className="flex flex-1 flex-col">
+      <main className="flex-1 p-8">
         <Outlet />
-      </div>
-    </>
+      </main>
+    </div>
   );
 }

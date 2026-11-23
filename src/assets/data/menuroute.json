@@ -1,15 +1,15 @@
 [
   {
-    "url": "/Dashboard",
+    "url": "/dashboard",
     "displayText": "Home"
   },
   {
-    "url": "/Dashboard/Attendance",
+    "url": "/dashboard/attendance",
     "displayText": "Attendance",
     "isParent": true,
     "childrenNode": [
       {
-        "url": "/Dashboard/Attendance/Leave",
+        "url": "/dashboard/attendance/leave",
         "displayText": "Leave"
       }
     ]
