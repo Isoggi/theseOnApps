@@ -2,6 +2,7 @@ import type { ClassProps } from "../types";
 import { GetNavbarRoute } from "../utils";
 import { Link } from "./ui";
 import { useTheme } from "../hooks/ThemeContext.hooks";
+import { ResetLocalStorageButton } from "./experimental";
 
 const NavbarComponent = ({ className }: ClassProps) => {
   const routes = GetNavbarRoute();
@@ -25,9 +26,7 @@ const NavbarComponent = ({ className }: ClassProps) => {
           <span>Theme</span>
           <select
             value={theme}
-            onChange={(event) =>
-              setTheme(event.target.value as typeof theme)
-            }
+            onChange={(event) => setTheme(event.target.value as typeof theme)}
             className="rounded-lg border border-border bg-[var(--surface-raised)] px-3 py-2 font-medium text-content"
             aria-label="Select theme"
             title={`Resolved theme: ${resolvedTheme}`}
@@ -39,6 +38,7 @@ const NavbarComponent = ({ className }: ClassProps) => {
             ))}
           </select>
         </label>
+        <ResetLocalStorageButton />
       </div>
     </header>
   );

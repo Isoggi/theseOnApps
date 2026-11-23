@@ -2,12 +2,10 @@ import { Button } from "../shared/components/ui";
 
 const ExamplePage = () => {
   return (
-    <div className="mx-auto max-w-5xl space-y-8">
+    <div className="mx-auto max-w-5xl space-y-8 p-4">
       <section id="overview" className="scroll-mt-8">
         <p className="text-overline">Workspace</p>
-        <h1 className="text-heading-1 mt-2 text-content">
-          Welcome to theseOn
-        </h1>
+        <h1 className="text-heading-1 mt-2 text-content">Welcome to theseOn</h1>
         <p className="text-body-muted mt-3 max-w-2xl">
           This example page shows how a shared navigation, sidebar, and footer
           can frame your app content.
@@ -27,15 +25,10 @@ const ExamplePage = () => {
         </div>
       </section>
 
-      <section
-        id="example"
-        className="card scroll-mt-8"
-      >
+      <section id="example" className="card scroll-mt-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h2 className="text-heading-2 text-content">
-              Example page
-            </h2>
+            <h2 className="text-heading-2 text-content">Example page</h2>
             <p className="text-body-muted mt-2 text-sm">
               Use this space for a page summary, feature, or application
               workflow.

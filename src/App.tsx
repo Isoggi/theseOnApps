@@ -4,12 +4,10 @@ import { RootLayout, DashboardLayout } from "./shared/layouts";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { ThemeProvider } from "./shared/hooks/ThemeContext.hooks";
 import { MainDashboardPage } from "./features/dashboard/pages";
-import { themeConfig } from "./assets/data";
-import type { AppThemeConfig } from "./shared/types/theme";
 
 function App() {
   return (
-    <ThemeProvider config={themeConfig as AppThemeConfig}>
+    <ThemeProvider>
       <BrowserRouter>
         <Routes>
           <Route element={<RootLayout />}>

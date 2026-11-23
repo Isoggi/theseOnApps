@@ -1,2 +1,2 @@
-import type { ThemeProviderProps } from "./theme.interface";
-export type { ThemeProviderProps };
+import type { ThemeProviderProps, ThemeContextType } from "./theme.interface";
+export type { ThemeProviderProps, ThemeContextType };

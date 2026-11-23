@@ -5,18 +5,11 @@ import React, {
   useState,
   useEffect,
 } from "react";
-import { themeStorage } from "../services";
-import type { Theme, ThemePreference } from "../types/theme";
+import { themeConfig as defaultThemeConfig } from "../../assets/data";
+import { themeConfigStorage, themeStorage } from "../services";
+import type { AppThemeConfig, ThemePreference } from "../types/theme";
 import { ThemeConfig } from "../classes";
-import type { ThemeProviderProps } from "../interfaces/theme";
-
-interface ThemeContextType {
-  theme: ThemePreference;
-  resolvedTheme: Theme;
-  toggleTheme: () => void;
-  setTheme: (theme: ThemePreference) => void;
-  availableThemes: ThemePreference[];
-}
+import type { ThemeContextType, ThemeProviderProps } from "../interfaces/theme";
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
@@ -24,17 +17,37 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
   children,
   config,
 }) => {
-  const themeConfig = useMemo(() => new ThemeConfig(config), [config]);
+  const fallbackConfig = useMemo(
+    () => config ?? (defaultThemeConfig as AppThemeConfig),
+    [config],
+  );
+  const [activeConfig, setActiveConfig] = useState<AppThemeConfig>(() =>
+    themeConfigStorage.getConfig(fallbackConfig),
+  );
+  const themeConfig = useMemo(
+    () => new ThemeConfig(activeConfig),
+    [activeConfig],
+  );
   const availableThemes: ThemePreference[] = ["light", "dark", "system"];
   const [theme, setThemeState] = useState<ThemePreference>(() =>
     themeStorage.getTheme(
-      themeConfig.defaultTheme === "system" ? "system" : "light",
+      activeConfig.defaultTheme === "system"
+        ? "system"
+        : activeConfig.defaultTheme === "dark"
+          ? "dark"
+          : "light",
     ),
   );
-  const [prefersDark, setPrefersDark] = useState(() =>
-    window.matchMedia("(prefers-color-scheme: dark)").matches,
+  const [prefersDark, setPrefersDark] = useState(
+    () => window.matchMedia("(prefers-color-scheme: dark)").matches,
   );
   const resolvedTheme = themeConfig.resolveTheme(theme, prefersDark);
+
+  useEffect(() => {
+    if (!themeConfigStorage.hasConfig()) {
+      setActiveConfig(fallbackConfig);
+    }
+  }, [fallbackConfig]);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
@@ -54,6 +67,16 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
     setThemeState(nextTheme);
   };
 
+  const setConfig = (nextConfig: AppThemeConfig) => {
+    themeConfigStorage.setConfig(nextConfig);
+    setActiveConfig(nextConfig);
+  };
+
+  const resetConfig = () => {
+    themeConfigStorage.resetConfig();
+    setActiveConfig(fallbackConfig);
+  };
+
   const toggleTheme = () => {
     setThemeState((prev) => {
       const currentIndex = availableThemes.indexOf(prev);
@@ -65,7 +88,16 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
 
   return (
     <ThemeContext.Provider
-      value={{ theme, resolvedTheme, toggleTheme, setTheme, availableThemes }}
+      value={{
+        theme,
+        resolvedTheme,
+        config: activeConfig,
+        toggleTheme,
+        setTheme,
+        setConfig,
+        resetConfig,
+        availableThemes,
+      }}
     >
       {children}
     </ThemeContext.Provider>

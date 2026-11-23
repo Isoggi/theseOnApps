@@ -8,9 +8,7 @@ export function RootLayout({ className }: ClassProps) {
       <NavbarComponent className={className} />
 
       <div className="flex flex-1 flex-col">
-        <div className="p-8">
-          <Outlet />
-        </div>
+        <Outlet />
       </div>
       <FooterComponent />
     </div>
