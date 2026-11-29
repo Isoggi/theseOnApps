@@ -1,3 +1,4 @@
-import { ExamplePage } from "./Example.page";
+import { ExamplePage } from "./Home.page";
 import { NotFound } from "./NotFound.page";
-export { ExamplePage, NotFound };
+import { ErrorPage } from "./Error.page";
+export { ExamplePage, NotFound, ErrorPage };

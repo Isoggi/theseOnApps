@@ -2,8 +2,8 @@ import {
   routeStorage,
   themeConfigStorage,
   menuRouteStorage,
-} from "../../services";
-import { Button } from "../ui";
+} from "../../../shared/services";
+import { Button } from "../../../shared/components/ui";
 
 const ResetLocalStorageButton = () => {
   const handleChange = () => {

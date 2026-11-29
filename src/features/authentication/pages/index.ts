@@ -1,3 +1,3 @@
-import { LoginPage } from "./login.page";
-
-export { LoginPage };
+import { RegisterPage } from "./Register.page";
+import { LoginPage } from "./LoginNormal.page";
+export { LoginPage, RegisterPage };

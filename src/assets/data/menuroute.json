@@ -1,12 +1,16 @@
 [
   {
     "url": "/dashboard",
-    "displayText": "Home"
+    "displayText": "Home",
+    "page": "dashboard",
+    "layout": "dashboard"
   },
   {
     "url": "/dashboard/attendance",
     "displayText": "Attendance",
     "isParent": true,
+    "page": "attendance",
+    "layout": "dashboard",
     "childrenNode": [
       {
         "url": "/dashboard/attendance/leave",

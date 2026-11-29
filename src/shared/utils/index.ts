@@ -16,3 +16,4 @@ export {
   patchData,
   deleteData,
 };
+export { formatDate } from "./formatter.util";

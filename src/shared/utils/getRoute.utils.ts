@@ -4,12 +4,14 @@ import { appRoute, menuRoute } from "../../assets/data";
 import type { IMenuRouteItem } from "../interfaces/approute.interface";
 function GetNavbarRoute(): IAppRouteItem[] {
   if (routeStorage.getRoute().length) {
-    return routeStorage.getRoute();
+    return routeStorage
+      .getRoute()
+      .filter((route) => route.showInNavbar !== false);
   }
   const jsonAppRoute = appRoute as IAppRouteItem[];
   routeStorage.setRoute(jsonAppRoute);
 
-  return jsonAppRoute;
+  return jsonAppRoute.filter((route) => route.showInNavbar !== false);
 }
 
 function GetMenuRoute(): IMenuRouteItem[] {

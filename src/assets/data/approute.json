@@ -1,10 +1,21 @@
 [
   {
     "url": "/",
-    "displayText": "Home"
+    "displayText": "Home",
+    "page": "home",
+    "layout": "root"
   },
   {
     "url": "/dashboard",
-    "displayText": "Dashboard"
+    "displayText": "Dashboard",
+    "page": "dashboard",
+    "layout": "dashboard"
+  },
+  {
+    "url": "/login",
+    "displayText": "Login",
+    "page": "login",
+    "layout": "root",
+    "showInNavbar": false
   }
 ]

@@ -1,5 +1,5 @@
 import {} from "./AuthContext.hook";
-import { ThemeProvider, useTheme } from "./ThemeContext.hooks";
+import { ThemeProvider, ThemeContext, useTheme } from "./ThemeContext.hooks";
 
-export { ThemeProvider, useTheme };
+export { ThemeProvider, ThemeContext, useTheme };
 export {};

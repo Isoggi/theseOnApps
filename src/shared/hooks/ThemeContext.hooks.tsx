@@ -9,9 +9,19 @@ import { themeConfig as defaultThemeConfig } from "../../assets/data";
 import { themeConfigStorage, themeStorage } from "../services";
 import type { AppThemeConfig, ThemePreference } from "../types/theme";
 import { ThemeConfig } from "../classes";
-import type { ThemeContextType, ThemeProviderProps } from "../interfaces/theme";
+import type { ThemeProviderProps, ThemeContextType } from "../interfaces/theme";
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+export const ThemeContext = createContext<ThemeContextType | undefined>(
+  undefined,
+);
+
+export function useTheme(): ThemeContextType {
+  const context = useContext(ThemeContext);
+  if (!context) {
+    throw new Error("useTheme must be used within a ThemeProvider");
+  }
+  return context;
+}
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({
   children,
@@ -102,10 +112,4 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
       {children}
     </ThemeContext.Provider>
   );
-};
-
-export const useTheme = (): ThemeContextType => {
-  const context = useContext(ThemeContext);
-  if (!context) throw new Error("useTheme must be used within a ThemeProvider");
-  return context;
 };

@@ -1,3 +1,3 @@
-import type { LoginFormProps, LoginProps } from "./LoginProps.type";
+import type { LoginFormProps, LoginProps } from "./AuthProps.type";
 
 export type { LoginProps, LoginFormProps };
