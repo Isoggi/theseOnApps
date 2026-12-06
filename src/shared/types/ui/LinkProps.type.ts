@@ -1,4 +1,6 @@
+import type React from "react";
 import type { ClassProps } from "../";
+import type { IMenuRouteItem } from "../../interfaces";
 
 type LinkProps = ClassProps & {
   href: string;
@@ -8,6 +10,9 @@ type LinkProps = ClassProps & {
 
 type SideBarLinkProps = LinkProps & {
   isActive?: boolean;
+  isParent?: boolean;
+  children?: IMenuRouteItem[] | React.ReactNode[];
+  isCollapsed?: boolean;
 };
 
 export type { LinkProps, SideBarLinkProps };

@@ -1,6 +1,6 @@
 import type { ClassProps } from "../types";
 import { GetNavbarRoute } from "../utils";
-import { Link, Logo } from "./ui";
+import { Button, Link, Logo, ToggleButton } from "./ui";
 import { useTheme } from "../hooks";
 import LogoImage from "../../assets/theseon.logo.svg";
 
@@ -8,12 +8,20 @@ const NavbarComponent = ({ className }: ClassProps) => {
   const routes = GetNavbarRoute();
   const { theme, resolvedTheme, setTheme, availableThemes } = useTheme();
   return (
-    <header className="border-b border-border bg-[var(--surface-raised)]">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+    <header className="border-b border-border bg-(--surface-raised)">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 sm:px-8">
         <div className="px-0 mx-0">
-          <Logo src={LogoImage} />
+          <nav className="flex items-center gap-6">
+            <ToggleButton
+              className="btn-primary!"
+              states={["open", "close"]}
+              initialState={"close"}
+              children={"☰"}
+            ></ToggleButton>
+            <Logo src={LogoImage} />
+          </nav>
         </div>
-        <div>
+        <div className="px-0 mx-0">
           <nav className="flex items-center gap-6">
             {routes.map((route, index) => (
               <Link
@@ -42,6 +50,7 @@ const NavbarComponent = ({ className }: ClassProps) => {
                 ))}
               </select>
             </label>
+            <Button variant="ghost">⋮</Button>
           </nav>
         </div>
       </div>
