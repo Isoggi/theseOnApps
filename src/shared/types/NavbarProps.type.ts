@@ -8,5 +8,6 @@ type NavbarProps = ClassProps & {
 
 type SideBarProps = ClassProps & {
   routes?: IMenuRouteItem[];
+  isCollapsed?: boolean;
 };
 export type { NavbarProps, SideBarProps };
