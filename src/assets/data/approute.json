@@ -17,5 +17,19 @@
     "page": "login",
     "layout": "root",
     "showInNavbar": false
+  },
+  {
+    "url": "/dashboard/attendance/approval/[id]",
+    "displayText": "Attendance Approval",
+    "page": "attendance/approval/[id]",
+    "layout": "dashboard",
+    "showInNavbar": false
+  },
+  {
+    "url": "/dashboard/attendance/edit/[id]",
+    "displayText": "Edit Attendance",
+    "page": "attendance/edit/[id]",
+    "layout": "dashboard",
+    "showInNavbar": false
   }
 ]

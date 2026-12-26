@@ -71,6 +71,7 @@ function createDemoRecords(): AttendanceRecord[] {
       checkOut: "",
       status: "leave",
       notes: "Annual leave",
+      approvalStatus: "pending",
     },
     {
       id: "att-1006",
@@ -134,7 +135,12 @@ function isAttendanceRecord(value: unknown): value is AttendanceRecord {
       record.status === "late" ||
       record.status === "absent" ||
       record.status === "leave") &&
-    typeof record.notes === "string"
+    typeof record.notes === "string" &&
+    (record.approvalStatus === undefined ||
+      record.approvalStatus === "pending" ||
+      record.approvalStatus === "approved" ||
+      record.approvalStatus === "rejected") &&
+    (record.approvedAt === undefined || typeof record.approvedAt === "string")
   );
 }
 
@@ -156,6 +162,19 @@ const attendanceService = {
 
   saveAll(records: AttendanceRecord[]): void {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  },
+
+  getById(id: string): AttendanceRecord | undefined {
+    return this.getAll().find((record) => record.id === id);
+  },
+
+  update(record: AttendanceRecord): AttendanceRecord[] {
+    const records = this.getAll();
+    const nextRecords = records.map((item) =>
+      item.id === record.id ? record : item,
+    );
+    this.saveAll(nextRecords);
+    return nextRecords;
   },
 
   createId(): string {

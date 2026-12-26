@@ -14,7 +14,28 @@
     "childrenNode": [
       {
         "url": "/dashboard/attendance/leave",
-        "displayText": "Leave"
+        "displayText": "Leave",
+        "page": "leave",
+        "layout": "dashboard"
+      },
+      {
+        "url": "/dashboard/attendance/approval",
+        "displayText": "Approval"
+      }
+    ]
+  },
+  {
+    "url": "/dashboard/expense",
+    "displayText": "Expense",
+    "isParent": true,
+    "childrenNode": [
+      {
+        "url": "/dashboard/expense/request",
+        "displayText": "Expense Request"
+      },
+      {
+        "url": "/dashboard/expense/approval",
+        "displayText": "Expense Approval"
       }
     ]
   }

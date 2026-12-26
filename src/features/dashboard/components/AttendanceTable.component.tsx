@@ -3,7 +3,10 @@ import type { AttendanceRecord } from "../types/attendance.type";
 
 interface AttendanceTableProps {
   records: AttendanceRecord[];
+  showApprovalStatus?: boolean;
   onEdit?: (record: AttendanceRecord) => void;
+  onEditPage?: (record: AttendanceRecord) => void;
+  onApproval?: (record: AttendanceRecord) => void;
   onDelete?: (record: AttendanceRecord) => void;
   emptyMessage?: string;
 }
@@ -15,9 +18,21 @@ const statusClassNames: Record<AttendanceRecord["status"], string> = {
   leave: "bg-info-50 text-info-700",
 };
 
+const approvalStatusClassNames: Record<
+  NonNullable<AttendanceRecord["approvalStatus"]>,
+  string
+> = {
+  pending: "bg-warning-50 text-warning-700",
+  approved: "bg-success-50 text-success-700",
+  rejected: "bg-danger-50 text-danger-700",
+};
+
 function AttendanceTable({
   records,
+  showApprovalStatus = false,
   onEdit,
+  onEditPage,
+  onApproval,
   onDelete,
   emptyMessage = "No attendance records found.",
 }: AttendanceTableProps) {
@@ -39,7 +54,10 @@ function AttendanceTable({
             <th className="px-5 py-3 font-semibold">Date</th>
             <th className="px-5 py-3 font-semibold">Time</th>
             <th className="px-5 py-3 font-semibold">Status</th>
-            {(onEdit || onDelete) && (
+            {showApprovalStatus && (
+              <th className="px-5 py-3 font-semibold">Approval</th>
+            )}
+            {(onEdit || onEditPage || onApproval || onDelete) && (
               <th className="px-5 py-3 text-right font-semibold">Actions</th>
             )}
           </tr>
@@ -76,7 +94,16 @@ function AttendanceTable({
                   {record.status}
                 </span>
               </td>
-              {(onEdit || onDelete) && (
+              {showApprovalStatus && (
+                <td className="px-5 py-4">
+                  <span
+                    className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${approvalStatusClassNames[record.approvalStatus ?? "pending"]}`}
+                  >
+                    {record.approvalStatus ?? "pending"}
+                  </span>
+                </td>
+              )}
+              {(onEdit || onEditPage || onApproval || onDelete) && (
                 <td className="px-5 py-4">
                   <div className="flex justify-end gap-2">
                     {onEdit && (
@@ -87,6 +114,26 @@ function AttendanceTable({
                         aria-label={`Edit ${record.employeeName}'s attendance`}
                       >
                         Edit
+                      </button>
+                    )}
+                    {onEditPage && (
+                      <button
+                        type="button"
+                        onClick={() => onEditPage(record)}
+                        className="rounded-md px-2.5 py-1.5 font-semibold text-primary-700 hover:bg-primary-50"
+                        aria-label={`Open edit page for ${record.employeeName}`}
+                      >
+                        Edit page
+                      </button>
+                    )}
+                    {onApproval && (
+                      <button
+                        type="button"
+                        onClick={() => onApproval(record)}
+                        className="rounded-md px-2.5 py-1.5 font-semibold text-info-700 hover:bg-info-50"
+                        aria-label={`Open approval for ${record.employeeName}`}
+                      >
+                        Approval
                       </button>
                     )}
                     {onDelete && (

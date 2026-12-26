@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useNavigate } from "react-router";
 import { Button, Heading2 } from "../../../shared/components/ui";
 import {
   attendanceService,
@@ -44,6 +45,7 @@ function AttendanceManager({
   records,
   onRecordsChange,
 }: AttendanceManagerProps) {
+  const navigate = useNavigate();
   const [form, setForm] = useState<AttendanceFormState>(emptyForm);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formOpen, setFormOpen] = useState(false);
@@ -304,6 +306,12 @@ function AttendanceManager({
         <AttendanceTable
           records={filteredRecords}
           onEdit={handleEdit}
+          onEditPage={(record) =>
+            navigate(`/dashboard/attendance/edit/${record.id}`)
+          }
+          onApproval={(record) =>
+            navigate(`/dashboard/attendance/approval/${record.id}`)
+          }
           onDelete={handleDelete}
           emptyMessage="No records match your search."
         />

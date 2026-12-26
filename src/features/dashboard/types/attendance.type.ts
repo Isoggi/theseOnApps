@@ -1,4 +1,5 @@
 type AttendanceStatus = "present" | "late" | "absent" | "leave";
+type AttendanceApprovalStatus = "pending" | "approved" | "rejected";
 
 interface AttendanceRecord {
   id: string;
@@ -10,6 +11,12 @@ interface AttendanceRecord {
   checkOut: string;
   status: AttendanceStatus;
   notes: string;
+  approvalStatus?: AttendanceApprovalStatus;
+  approvedAt?: string;
 }
 
-export type { AttendanceRecord, AttendanceStatus };
+export type {
+  AttendanceRecord,
+  AttendanceStatus,
+  AttendanceApprovalStatus,
+};

@@ -38,14 +38,12 @@ const ToggleButton = ({
   }
   const [stateIdx, setStateIdx] = useState(initialIdx);
 
-  let fnReturn: unknown;
-
   const handleToggle = () => {
     const nextStateIdx = (stateIdx + 1) % states.length;
     setStateIdx(nextStateIdx);
     if (stateFns) {
       const stateFn = stateFns.find((fn) => fn.name === states[nextStateIdx]);
-      if (stateFn) fnReturn = stateFn();
+      stateFn?.();
     }
   };
 

@@ -1,7 +1,6 @@
-import { Children } from "react";
 import type { ClassProps } from "../types";
 import { GetMenuRoute } from "../utils";
-import { Heading1, SideBarLink, ChevronUp, ChevronDown } from "./ui";
+import { Heading1, SideBarLink } from "./ui";
 
 const SideBarComponent = ({ className }: ClassProps) => {
   const menuItems = GetMenuRoute();
